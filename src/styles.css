@@ -1,0 +1,41 @@
+/*
+ * Tailwind v4 entry. Keep every @import in this top block.
+ * The MatchQA look lives in ./styles/matchqa.css (app shell, cards, forms) and
+ * ./styles/query-desk.css (team chat). Both read the palette variables defined
+ * at the top of matchqa.css, with a light theme under :root.light.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "./styles/matchqa.css";
+@import "./styles/query-desk.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Map Tailwind utility colours onto the MatchQA palette so shared pages (404, errors) match. */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--panel);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--send-btn-text);
+  --color-secondary: var(--panel-2);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--panel-2);
+  --color-muted-foreground: var(--text-dim);
+  --color-accent: var(--panel-2);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--bad);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+}

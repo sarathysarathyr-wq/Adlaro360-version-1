@@ -1,0 +1,19 @@
+{
+  "source": "code-archive (MatchQA, an earlier Lovable TanStack project originally migrated from Bolt)",
+  "capabilities": [
+    {"capability": "code", "source": "TanStack Start app: /auth, dashboard, queries, chat-activity, projects, sheets, users, settings", "outcome": "copied into this project; TanStack versions kept at this project's pins", "status": "verified", "next_action": "", "notes": "typecheck + 23 tests pass; every page opened signed in"},
+    {"capability": "schema", "source": "drizzle/migrations 0000-0003", "outcome": "applied byte-for-byte to this project's Lovable Cloud", "status": "verified", "next_action": ""},
+    {"capability": "records", "source": "previous Lovable Cloud database; no exports attached", "outcome": "migrate", "status": "pending", "next_action": "user exports profiles, user_roles, projects, project_members, match_logs, qd_*, sheets as CSV from the old project"},
+    {"capability": "auth_identities", "source": "username sign-in mapped to internal login emails; admin-provisioned", "outcome": "Lovable Cloud auth, same username scheme; public sign-up off; admin sets new passwords (old passwords do not carry over; accounts have no real emails, so email verification is not possible)", "status": "pending", "next_action": "import usernames/roles/project assignments from export, then admin sets passwords"},
+    {"capability": "authorization", "source": "user_roles + project_members RLS", "outcome": "migrated", "status": "verified", "next_action": "", "notes": "member saw only assigned project, /users redirected, admin pages work"},
+    {"capability": "storage_bucket", "source": "private bucket query-desk-files", "outcome": "recreated (10 MB, same file types) with policies", "status": "verified", "next_action": "", "notes": "image upload + display in chat checked"},
+    {"capability": "storage_file_bytes", "source": "chat attachments and logo in old project storage", "outcome": "migrate", "status": "pending", "next_action": "user downloads files from old project storage"},
+    {"capability": "product_match_server_function", "source": "src/lib/match.functions.ts", "outcome": "preserved", "status": "verified", "next_action": "", "notes": "runs, fetches pages and logs result; test page was not a product page so verdict was Not Verified"},
+    {"capability": "team_admin_server_functions", "source": "src/lib/team.functions.ts", "outcome": "preserved", "status": "verified", "next_action": "", "notes": "first-admin setup and add-member checked"},
+    {"capability": "external_providers", "source": "SheetJS CDN, Google Fonts, Google Sheets iframe", "outcome": "preserved", "status": "verified", "next_action": "", "notes": "sheet add checked; Excel bulk run not exercised"},
+    {"capability": "public_endpoints_webhooks_schedules", "source": "none used (cron-auth is a generated helper only)", "outcome": "none", "status": "verified", "next_action": ""},
+    {"capability": "secrets", "source": ".env excluded (old Cloud project keys only)", "outcome": "replaced by new Lovable Cloud", "status": "verified", "next_action": ""},
+    {"capability": "cutover", "source": "old Lovable project", "outcome": "publish here after data import", "status": "pending", "next_action": "user publishes"},
+    {"capability": "verification", "source": "", "outcome": "build, sign-in, match, chat, sheets, roles", "status": "in_progress", "next_action": "imported-user sign-in pending until records arrive", "notes": "all test accounts, rows and files removed"}
+  ]
+}
